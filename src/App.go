@@ -20,6 +20,7 @@ func SetupApp() *fiber.App {
     log.Println("FIBER DONE")
 
     routes.AuthRoute(app)
+    routes.EfficacyRoute(app)
     log.Println("ROUTES DONE")
 
     database.Connect()

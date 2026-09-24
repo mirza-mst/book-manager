@@ -10,7 +10,6 @@ import (
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt"
-	"github.com/google/uuid"
 )
 
 var jwtSecret = []byte(os.Getenv("JWT_SEC"))
@@ -81,7 +80,6 @@ func VerifyOtp(c fiber.Ctx) error {
 	})
 
 	user := model.User{
-		Id	 : uuid.New(),
 		Phone: &otp.Phone,
 	}
 
@@ -89,7 +87,7 @@ func VerifyOtp(c fiber.Ctx) error {
 
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
-		"userId" : user.Id.String(),
+		"userId" : user.ID,
 		"exp" : time.Now().Add(24 * time.Hour).Unix(), 
 	})
 
